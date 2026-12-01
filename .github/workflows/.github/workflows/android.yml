@@ -1,0 +1,45 @@
+
+name: Tao APK Remote Alarm 3
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Giai nen ma nguon
+        run: |
+          mkdir -p /tmp/remotealarm
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          test -n "$ZIP_FILE"
+          unzip "$ZIP_FILE" -d /tmp/remotealarm
+          cp -R /tmp/remotealarm/RemoteAlarm3/. .
+
+      - name: Cai Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Tao APK thu nghiem
+        run: |
+          sed -i '/id("com.google.gms.google-services")/d' app/build.gradle.kts
+          gradle assembleDebug
+
+      - name: Luu APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RemoteAlarm3-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
