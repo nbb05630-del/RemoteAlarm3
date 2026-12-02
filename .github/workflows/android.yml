@@ -27,6 +27,7 @@ jobs:
           test -f /tmp/remotealarm/RemoteAlarm3/app/build.gradle.kts
           echo "android.useAndroidX=true" > /tmp/remotealarm/RemoteAlarm3/gradle.properties
           sed -i '/id("com.google.gms.google-services")/d' /tmp/remotealarm/RemoteAlarm3/app/build.gradle.kts
+sed -i 's|implementation("com.google.firebase:firebase-bom:33.7.0")|implementation(platform("com.google.firebase:firebase-bom:33.7.0"))|' /tmp/remotealarm/RemoteAlarm3/app/build.gradle.kts
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
